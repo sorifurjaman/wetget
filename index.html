@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wetget — Neon Clock & Weather</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Space+Grotesk:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="cyan">
+  <!-- Ambient neon background orbs -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="stage">
+    <section class="widget-card" aria-label="Neon Clock and Weather Widget">
+      <!-- Top bar: status + controls -->
+      <header class="widget-header">
+        <div class="brand-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>WETGET</span>
+        </div>
+
+        <div class="controls">
+          <button id="format-toggle" class="chip-btn" type="button" title="Toggle 12h / 24h">
+            12H
+          </button>
+          <button id="unit-toggle" class="chip-btn" type="button" title="Toggle °C / °F">
+            °C
+          </button>
+          <div class="theme-dots" role="group" aria-label="Neon theme colors">
+            <button class="theme-dot active" data-set-theme="cyan" title="Cyber Cyan" type="button"></button>
+            <button class="theme-dot" data-set-theme="pink" title="Synthwave Pink" type="button"></button>
+            <button class="theme-dot" data-set-theme="emerald" title="Emerald Matrix" type="button"></button>
+            <button class="theme-dot" data-set-theme="amber" title="Solar Amber" type="button"></button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Clock & Date -->
+      <div class="clock-section">
+        <div class="time-row" aria-live="polite">
+          <span id="hours" class="digit">00</span>
+          <span class="colon" aria-hidden="true">:</span>
+          <span id="minutes" class="digit">00</span>
+          <div class="time-meta">
+            <span id="seconds" class="seconds">00</span>
+            <span id="ampm" class="ampm">AM</span>
+          </div>
+        </div>
+
+        <div class="seconds-track" aria-hidden="true">
+          <div id="seconds-bar" class="seconds-fill"></div>
+        </div>
+
+        <div class="date-row">
+          <span id="day-name" class="day-name">Loading...</span>
+          <span class="sep" aria-hidden="true">•</span>
+          <span id="full-date" class="full-date">---</span>
+        </div>
+      </div>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <!-- Weather Section -->
+      <div class="weather-section">
+        <div class="weather-main">
+          <div class="weather-icon-wrap" id="weather-icon" aria-hidden="true"></div>
+
+          <div class="temp-block">
+            <div class="temp-value" id="temp-value">--°</div>
+            <div class="weather-desc" id="weather-desc">Fetching weather...</div>
+          </div>
+
+          <div class="weather-stats">
+            <div class="stat-item">
+              <span class="stat-label">Feels</span>
+              <span class="stat-val" id="feels-like">--°</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Humidity</span>
+              <span class="stat-val" id="humidity">--%</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-label">Wind</span>
+              <span class="stat-val" id="wind-speed">-- km/h</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- City search & location bar -->
+        <form id="city-form" class="location-bar">
+          <span class="loc-pin" aria-hidden="true">⌖</span>
+          <span id="city-name" class="city-name">Dhaka</span>
+          <input
+            id="city-input"
+            class="city-input"
+            type="text"
+            placeholder="Change city (e.g. Dhaka, Tokyo)"
+            autocomplete="off"
+          />
+          <button id="geo-btn" class="icon-btn" type="button" title="Use current GPS location">
+            GPS
+          </button>
+          <button id="refresh-btn" class="icon-btn" type="button" title="Refresh weather">
+            ↻
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
