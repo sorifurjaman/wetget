@@ -40,11 +40,16 @@ class NeonWidgetProvider : AppWidgetProvider() {
         const val ACTION_REFRESH = "com.wetget.neon.ACTION_REFRESH"
         private val executor = Executors.newSingleThreadExecutor()
 
-        fun updateAllWidgets(context: Context) {
+        fun getPlacedWidgetIds(context: Context): IntArray {
             val manager = AppWidgetManager.getInstance(context)
-            val ids = manager.getAppWidgetIds(
+            return manager.getAppWidgetIds(
                 ComponentName(context, NeonWidgetProvider::class.java)
             )
+        }
+
+        fun updateAllWidgets(context: Context) {
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = getPlacedWidgetIds(context)
             for (id in ids) {
                 renderWidget(context, manager, id)
             }
@@ -56,16 +61,20 @@ class NeonWidgetProvider : AppWidgetProvider() {
             manager: AppWidgetManager,
             appWidgetId: Int,
         ) {
+            val style = WidgetPrefs.getStyle(context)
             val theme = WidgetPrefs.getTheme(context)
-            val views = RemoteViews(context.packageName, R.layout.widget_neon)
+            val views = RemoteViews(context.packageName, style.layoutRes)
 
-            views.setInt(R.id.widget_root, "setBackgroundResource", theme.drawableRes)
-            views.setTextColor(R.id.widget_date, theme.accentColor)
-            views.setTextColor(R.id.widget_city, theme.accentColor)
+            if (style == WidgetStyle.NEON_SPLIT) {
+                views.setInt(R.id.widget_root, "setBackgroundResource", theme.drawableRes)
+                views.setTextColor(R.id.widget_date, theme.accentColor)
+                views.setTextColor(R.id.widget_city, theme.accentColor)
+            }
 
             views.setTextViewText(R.id.widget_temp, WidgetPrefs.getLastTemp(context))
             views.setTextViewText(R.id.widget_condition, WidgetPrefs.getLastCondition(context))
-            views.setTextViewText(R.id.widget_city, "${WidgetPrefs.getCity(context)} ↻")
+            val cityPrefix = if (style == WidgetStyle.RETRO_MATRIX) "● " else ""
+            views.setTextViewText(R.id.widget_city, "$cityPrefix${WidgetPrefs.getCity(context)} ↻")
 
             val openAppIntent = Intent(context, MainActivity::class.java)
             val openAppPending = PendingIntent.getActivity(

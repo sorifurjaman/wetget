@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wetget — 5 Widget Design Concepts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #070912;
+      color: #eef3ff;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      padding: 20px 14px 48px;
+    }
+    .page-header {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      text-align: center;
+    }
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #00f5ff, #ff2e93);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .page-header p {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #93a4c7;
+    }
+    .gallery {
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .concept {
+      background: #0e1324;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 22px;
+      padding: 14px;
+    }
+    .concept-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 4px;
+    }
+    .concept-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .concept-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: #b7c6e4;
+    }
+    .wallpaper-bg {
+      border-radius: 18px;
+      padding: 18px 14px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(0, 245, 255, 0.25), transparent 50%),
+        radial-gradient(circle at 82% 80%, rgba(255, 46, 147, 0.25), transparent 50%),
+        linear-gradient(135deg, #0c1226 0%, #171033 100%);
+    }
+
+    /* 1. Cyber Neon Split */
+    .w-neon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: rgba(6, 10, 22, 0.9);
+      border: 1.5px solid #00f5ff;
+      box-shadow: 0 0 22px rgba(0, 245, 255, 0.24), inset 0 0 16px rgba(0, 245, 255, 0.08);
+    }
+    .w-neon .clock {
+      font-family: 'Orbitron', monospace;
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      text-shadow: 0 0 14px rgba(0, 245, 255, 0.85);
+    }
+    .w-neon .date {
+      font-size: 12px;
+      font-weight: 600;
+      color: #00f5ff;
+      margin-top: 3px;
+    }
+    .w-neon .divider {
+      width: 1px;
+      height: 48px;
+      background: rgba(0, 245, 255, 0.35);
+      margin: 0 12px;
+    }
+    .w-neon .weather { text-align: right; }
+    .w-neon .temp {
+      font-family: 'Orbitron', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .w-neon .cond { font-size: 11px; color: #b7c7e2; }
+    .w-neon .city { font-size: 11px; font-weight: 700; color: #00f5ff; margin-top: 2px; }
+
+    /* 2. Frosted Glassmorphic Pill */
+    .wp-glass {
+      background:
+        radial-gradient(circle at 20% 25%, #38bdf8 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, #a855f7 0%, transparent 48%),
+        linear-gradient(135deg, #1e293b, #0f172a);
+    }
+    .w-glass {
+      padding: 18px 20px;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .w-glass-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .w-glass .clock {
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: #ffffff;
+    }
+    .w-glass .temp-pill {
+      font-size: 18px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+    .w-glass-bottom {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    /* 3. Retro Flip / Terminal Matrix */
+    .w-retro {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: #090d0a;
+      border: 1.5px solid #00ff9d;
+      box-shadow: inset 0 0 24px rgba(0, 255, 157, 0.1);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .w-retro-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #00ff9d;
+      margin-bottom: 10px;
+      opacity: 0.9;
+    }
+    .w-retro-tiles {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .flip-box {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .flip-digit {
+      background: #121c16;
+      border: 1px solid rgba(0, 255, 157, 0.35);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 26px;
+      font-weight: 700;
+      color: #d8ffef;
+      position: relative;
+    }
+    .flip-digit::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; top: 50%;
+      height: 1px;
+      background: rgba(0,0,0,0.65);
+    }
+    .w-retro-weather {
+      text-align: right;
+      font-size: 12px;
+      color: #9ae6c5;
+      line-height: 1.45;
+    }
+    .w-retro-weather strong {
+      display: block;
+      font-size: 20px;
+      color: #00ff9d;
+    }
+
+    /* 4. Material You Expressive Pastel */
+    .wp-material {
+      background: linear-gradient(135deg, #272235, #1b2232);
+    }
+    .w-material {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 10px;
+    }
+    .m-card-left {
+      background: #d8e2ff;
+      color: #131c36;
+      border-radius: 26px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .m-card-left .clock {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .m-card-left .date {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.78;
+      margin-top: 4px;
+    }
+    .m-card-right {
+      background: #ffd8e4;
+      color: #3b1022;
+      border-radius: 26px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+    .m-card-right .temp {
+      font-size: 26px;
+      font-weight: 800;
+    }
+    .m-card-right .cond {
+      font-size: 12px;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+    .m-card-right .city {
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(59, 16, 34, 0.1);
+    }
+
+    /* 5. Minimal AMOLED Pure Black */
+    .w-amoled {
+      background: #000000;
+      border-radius: 22px;
+      padding: 18px 20px;
+      border: 1px solid #1d2230;
+      border-left: 4px solid #ffb703;
+    }
+    .w-amoled-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .w-amoled .clock {
+      font-size: 36px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+    }
+    .w-amoled .temp {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffb703;
+    }
+    .w-amoled-sub {
+      margin-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #8f9bb3;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1>WETGET — DESIGN CONCEPTS</h1>
+    <p>Phone-e dekhe bolun kon design-ta (1–5) apnar pochondo hoyeche</p>
+  </header>
+
+  <main class="gallery">
+    <!-- Design 1 -->
+    <section class="concept">
+      <div class="concept-meta">
+        <span class="concept-title">1. Cyber Neon Split</span>
+        <span class="concept-tag">Glowing Dark</span>
+      </div>
+      <div class="wallpaper-bg">
+        <div class="w-neon">
+          <div>
+            <div class="clock js-clock">09:42</div>
+            <div class="date js-date">Fri, Dec 11</div>
+          </div>
+          <div class="divider"></div>
+          <div class="weather">
+            <div class="temp">26°C</div>
+            <div class="cond">Clear Sky</div>
+            <div class="city">Dhaka ↻</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design 2 -->
+    <section class="concept">
+      <div class="concept-meta">
+        <span class="concept-title">2. Frosted Glass Pill</span>
+        <span class="concept-tag">iOS / Glass</span>
+      </div>
+      <div class="wallpaper-bg wp-glass">
+        <div class="w-glass">
+          <div class="w-glass-top">
+            <div class="clock js-clock">09:42</div>
+            <div class="temp-pill">☀️ 26°</div>
+          </div>
+          <div class="w-glass-bottom">
+            <span class="js-date">Fri, Dec 11</span>
+            <span>Dhaka • Clear Sky</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design 3 -->
+    <section class="concept">
+      <div class="concept-meta">
+        <span class="concept-title">3. Retro Flip Matrix</span>
+        <span class="concept-tag">Emerald / CRT</span>
+      </div>
+      <div class="wallpaper-bg">
+        <div class="w-retro">
+          <div class="w-retro-top">
+            <span>● LIVE // DHAKA</span>
+            <span class="js-date">FRI DEC 11</span>
+          </div>
+          <div class="w-retro-tiles">
+            <div class="flip-box">
+              <div class="flip-digit js-hh">09</div>
+              <span style="color:#00ff9d;font-size:22px;font-weight:700;">:</span>
+              <div class="flip-digit js-mm">42</div>
+            </div>
+            <div class="w-retro-weather">
+              <strong>26°C</strong>
+              Clear Sky
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design 4 -->
+    <section class="concept">
+      <div class="concept-meta">
+        <span class="concept-title">4. Material You Pastel</span>
+        <span class="concept-tag">Android 15 Style</span>
+      </div>
+      <div class="wallpaper-bg wp-material">
+        <div class="w-material">
+          <div class="m-card-left">
+            <div class="clock js-clock">09:42</div>
+            <div class="date js-date">Fri, Dec 11</div>
+          </div>
+          <div class="m-card-right">
+            <div class="temp">26°C</div>
+            <div class="cond">Clear Sky</div>
+            <div class="city">📍 Dhaka</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design 5 -->
+    <section class="concept">
+      <div class="concept-meta">
+        <span class="concept-title">5. Minimal AMOLED Black</span>
+        <span class="concept-tag">Battery Saver</span>
+      </div>
+      <div class="wallpaper-bg">
+        <div class="w-amoled">
+          <div class="w-amoled-row">
+            <div class="clock js-clock">09:42</div>
+            <div class="temp">26°C</div>
+          </div>
+          <div class="w-amoled-sub">
+            <span class="js-date">Fri, Dec 11</span>
+            <span>Dhaka • Clear Sky</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function updateClocks() {
+      const now = new Date();
+      let h = now.getHours();
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const hh12 = String(h % 12 || 12).padStart(2, '0');
+      const ampm = h >= 12 ? 'PM' : 'AM';
+      const dateStr = now.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: '2-digit'
+      });
+
+      document.querySelectorAll('.js-clock').forEach(el => {
+        el.textContent = `${hh12}:${m} ${ampm}`;
+      });
+      document.querySelectorAll('.js-hh').forEach(el => (el.textContent = hh12));
+      document.querySelectorAll('.js-mm').forEach(el => (el.textContent = m));
+      document.querySelectorAll('.js-date').forEach(el => (el.textContent = dateStr));
+    }
+    updateClocks();
+    setInterval(updateClocks, 1000);
+  </script>
+</body>
+</html>
