@@ -4,25 +4,30 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_neon_cyan"
-    android:gravity="center_vertical"
+    android:gravity="center"
     android:orientation="vertical"
-    android:padding="16dp">
+    android:paddingStart="14dp"
+    android:paddingTop="10dp"
+    android:paddingEnd="14dp"
+    android:paddingBottom="10dp">
 
-    <!-- Top: BIG Live Neon Clock -->
+    <!-- Top: BIG Centered Neon Clock -->
     <TextClock
         android:id="@+id/widget_clock"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
         android:fontFamily="monospace"
         android:format12Hour="hh:mm a"
         android:format24Hour="HH:mm"
+        android:includeFontPadding="false"
         android:maxLines="1"
         android:shadowColor="#00F5FF"
         android:shadowDx="0"
         android:shadowDy="0"
-        android:shadowRadius="18"
+        android:shadowRadius="16"
         android:textColor="#FFFFFF"
-        android:textSize="38sp"
+        android:textSize="36sp"
         android:textStyle="bold" />
 
     <!-- Bottom: Date + Weather + City -->
@@ -31,7 +36,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:gravity="center_vertical"
+        android:gravity="center"
         android:orientation="horizontal">
 
         <TextClock
@@ -48,8 +53,8 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="  •  "
-            android:textColor="#66FFFFFF"
+            android:text=" • "
+            android:textColor="#88FFFFFF"
             android:textSize="12sp" />
 
         <TextView
@@ -59,15 +64,14 @@
             android:fontFamily="monospace"
             android:text="--°C"
             android:textColor="#FFFFFF"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widget_condition"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="5dp"
-            android:layout_weight="1"
+            android:layout_marginStart="4dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="Clear"
@@ -75,10 +79,16 @@
             android:textSize="12sp" />
 
         <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" • "
+            android:textColor="#88FFFFFF"
+            android:textSize="12sp" />
+
+        <TextView
             android:id="@+id/widget_city"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
             android:maxLines="1"
             android:text="Dhaka ↻"
             android:textColor="#00F5FF"

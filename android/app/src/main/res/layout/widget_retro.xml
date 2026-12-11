@@ -4,15 +4,19 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_widget_retro"
-    android:gravity="center_vertical"
+    android:gravity="center"
     android:orientation="vertical"
-    android:padding="14dp">
+    android:paddingStart="12dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="8dp">
 
-    <!-- Top: BIG Retro Flip Digits -->
+    <!-- Top: BIG Centered Retro Flip Digits -->
     <LinearLayout
         android:id="@+id/widget_clock"
-        android:layout_width="match_parent"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -23,23 +27,24 @@
             android:fontFamily="monospace"
             android:format12Hour="hh"
             android:format24Hour="HH"
-            android:paddingStart="14dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="6dp"
+            android:includeFontPadding="false"
+            android:paddingStart="12dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="5dp"
             android:textColor="#D8FFEF"
-            android:textSize="34sp"
+            android:textSize="32sp"
             android:textStyle="bold" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp"
             android:fontFamily="monospace"
             android:text=":"
             android:textColor="#00FF9D"
-            android:textSize="28sp"
+            android:textSize="26sp"
             android:textStyle="bold" />
 
         <TextClock
@@ -49,23 +54,24 @@
             android:fontFamily="monospace"
             android:format12Hour="mm"
             android:format24Hour="mm"
-            android:paddingStart="14dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="6dp"
+            android:includeFontPadding="false"
+            android:paddingStart="12dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="5dp"
             android:textColor="#D8FFEF"
-            android:textSize="34sp"
+            android:textSize="32sp"
             android:textStyle="bold" />
 
         <TextClock
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="8dp"
+            android:layout_marginStart="7dp"
             android:fontFamily="monospace"
             android:format12Hour="a"
             android:format24Hour=""
             android:textColor="#00FF9D"
-            android:textSize="14sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -74,8 +80,8 @@
         android:id="@+id/weather_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:gravity="center_vertical"
+        android:layout_marginTop="6dp"
+        android:gravity="center"
         android:orientation="horizontal">
 
         <TextClock
@@ -110,10 +116,9 @@
 
         <TextView
             android:id="@+id/widget_condition"
-            android:layout_width="0dp"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="4dp"
-            android:layout_weight="1"
             android:ellipsize="end"
             android:fontFamily="monospace"
             android:maxLines="1"
@@ -122,10 +127,17 @@
             android:textSize="11sp" />
 
         <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:text=" | "
+            android:textColor="#5500FF9D"
+            android:textSize="11sp" />
+
+        <TextView
             android:id="@+id/widget_city"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="6dp"
             android:fontFamily="monospace"
             android:maxLines="1"
             android:text="● Dhaka ↻"
