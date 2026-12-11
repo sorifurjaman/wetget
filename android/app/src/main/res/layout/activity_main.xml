@@ -170,6 +170,16 @@
             android:textColor="#00F5FF"
             android:textStyle="bold" />
 
+        <Button
+            android:id="@+id/btn_check_update"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:backgroundTint="#13221D"
+            android:text="Check for App Update"
+            android:textColor="#00FF9D"
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/status_text"
             android:layout_width="wrap_content"

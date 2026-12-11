@@ -24,7 +24,11 @@ class MainActivity : AppCompatActivity() {
         val themeGroup = findViewById<RadioGroup>(R.id.theme_group)
         val saveBtn = findViewById<Button>(R.id.btn_save_refresh)
         val addWidgetBtn = findViewById<Button>(R.id.btn_add_widget)
+        val updateBtn = findViewById<Button>(R.id.btn_check_update)
         val statusText = findViewById<TextView>(R.id.status_text)
+
+        val currentVer = UpdateChecker.getCurrentVersionName(this)
+        updateBtn.text = "Check for App Update (v$currentVer)"
 
         cityInput.setText(WidgetPrefs.getCity(this))
         when (WidgetPrefs.getStyle(this)) {
@@ -100,6 +104,37 @@ class MainActivity : AppCompatActivity() {
                 }
             } else {
                 statusText.text = "Long-press Home Screen -> Widgets -> Wetget Neon to add."
+            }
+        }
+
+        updateBtn.setOnClickListener {
+            statusText.text = "Checking GitHub for updates..."
+            executor.execute {
+                val info = UpdateChecker.checkLatestRelease(this)
+                if (info == null) {
+                    runOnUiThread {
+                        statusText.text = "No release found yet (current v$currentVer)."
+                    }
+                    return@execute
+                }
+                if (!info.isNewer) {
+                    runOnUiThread {
+                        statusText.text = "You are on the latest version (v$currentVer)."
+                    }
+                    return@execute
+                }
+
+                runOnUiThread {
+                    statusText.text = "Downloading v${info.latestVersion}..."
+                }
+                val started = UpdateChecker.downloadAndInstall(this, info.apkUrl)
+                runOnUiThread {
+                    statusText.text = if (started) {
+                        "Update v${info.latestVersion} ready — tap Install on the prompt."
+                    } else {
+                        "Failed to download update v${info.latestVersion}."
+                    }
+                }
             }
         }
     }

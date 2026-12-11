@@ -11,8 +11,8 @@ android {
         applicationId = "com.wetget.neon"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 2
+        versionName = "1.1"
     }
 
     buildTypes {
