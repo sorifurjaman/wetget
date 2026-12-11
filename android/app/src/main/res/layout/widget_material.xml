@@ -3,70 +3,88 @@
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/bg_widget_material_root"
     android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:padding="4dp">
+    android:orientation="vertical"
+    android:padding="12dp">
 
+    <!-- Top Pastel Card: BIG Clock + Temp Pill -->
     <LinearLayout
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_marginEnd="5dp"
-        android:layout_weight="1.2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:background="@drawable/bg_material_left"
         android:gravity="center_vertical"
-        android:orientation="vertical"
-        android:padding="14dp">
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="10dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="10dp">
 
         <TextClock
             android:id="@+id/widget_clock"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:format12Hour="hh:mm a"
             android:format24Hour="HH:mm"
+            android:maxLines="1"
             android:textColor="#131C36"
-            android:textSize="28sp"
+            android:textSize="34sp"
             android:textStyle="bold" />
-
-        <TextClock
-            android:id="@+id/widget_date"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:format12Hour="EEE, MMM dd"
-            android:format24Hour="EEE, MMM dd"
-            android:textColor="#425075"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <LinearLayout
-        android:id="@+id/weather_container"
-        android:layout_width="0dp"
-        android:layout_height="match_parent"
-        android:layout_marginStart="5dp"
-        android:layout_weight="1"
-        android:background="@drawable/bg_material_right"
-        android:gravity="center_vertical"
-        android:orientation="vertical"
-        android:padding="14dp">
 
         <TextView
             android:id="@+id/widget_temp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:background="@drawable/bg_material_pill"
+            android:paddingStart="12dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="5dp"
             android:text="--°C"
             android:textColor="#3B1022"
-            android:textSize="24sp"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- Bottom: Date + Weather + City -->
+    <LinearLayout
+        android:id="@+id/weather_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp">
+
+        <TextClock
+            android:id="@+id/widget_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:format12Hour="EEE, MMM dd"
+            android:format24Hour="EEE, MMM dd"
+            android:maxLines="1"
+            android:textColor="#D8E2FF"
+            android:textSize="12sp"
             android:textStyle="bold" />
 
         <TextView
-            android:id="@+id/widget_condition"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:text="  •  "
+            android:textColor="#88D8E2FF"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/widget_condition"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Tap to refresh"
-            android:textColor="#692A45"
+            android:text="Clear Sky"
+            android:textColor="#FFD8E4"
             android:textSize="12sp"
             android:textStyle="bold" />
 
@@ -74,12 +92,11 @@
             android:id="@+id/widget_city"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:ellipsize="end"
+            android:layout_marginStart="6dp"
             android:maxLines="1"
             android:text="Dhaka ↻"
-            android:textColor="#3B1022"
-            android:textSize="11sp"
+            android:textColor="#FFD8E4"
+            android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>

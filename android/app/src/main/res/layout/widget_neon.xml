@@ -5,82 +5,72 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_neon_cyan"
     android:gravity="center_vertical"
-    android:orientation="horizontal"
+    android:orientation="vertical"
     android:padding="16dp">
 
-    <!-- Left: Live Neon Clock & Date -->
-    <LinearLayout
-        android:layout_width="0dp"
+    <!-- Top: BIG Live Neon Clock -->
+    <TextClock
+        android:id="@+id/widget_clock"
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_weight="1.2"
-        android:orientation="vertical">
+        android:fontFamily="monospace"
+        android:format12Hour="hh:mm a"
+        android:format24Hour="HH:mm"
+        android:maxLines="1"
+        android:shadowColor="#00F5FF"
+        android:shadowDx="0"
+        android:shadowDy="0"
+        android:shadowRadius="18"
+        android:textColor="#FFFFFF"
+        android:textSize="38sp"
+        android:textStyle="bold" />
 
-        <TextClock
-            android:id="@+id/widget_clock"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="monospace"
-            android:format12Hour="hh:mm a"
-            android:format24Hour="HH:mm"
-            android:shadowColor="#00F5FF"
-            android:shadowDx="0"
-            android:shadowDy="0"
-            android:shadowRadius="16"
-            android:textColor="#FFFFFF"
-            android:textSize="32sp"
-            android:textStyle="bold" />
+    <!-- Bottom: Date + Weather + City -->
+    <LinearLayout
+        android:id="@+id/weather_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
         <TextClock
             android:id="@+id/widget_date"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
             android:format12Hour="EEE, MMM dd"
             android:format24Hour="EEE, MMM dd"
+            android:maxLines="1"
             android:textColor="#00F5FF"
-            android:textSize="13sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
-    </LinearLayout>
 
-    <!-- Vertical neon divider -->
-    <ImageView
-        android:layout_width="1dp"
-        android:layout_height="54dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="12dp"
-        android:background="#4400F5FF"
-        android:contentDescription="@null" />
-
-    <!-- Right: Live Weather -->
-    <LinearLayout
-        android:id="@+id/weather_container"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_weight="1"
-        android:gravity="end"
-        android:orientation="vertical">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="  •  "
+            android:textColor="#66FFFFFF"
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/widget_temp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="monospace"
-            android:shadowColor="#00F5FF"
-            android:shadowDx="0"
-            android:shadowDy="0"
-            android:shadowRadius="12"
             android:text="--°C"
             android:textColor="#FFFFFF"
-            android:textSize="24sp"
+            android:textSize="13sp"
             android:textStyle="bold" />
 
         <TextView
             android:id="@+id/widget_condition"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="Tap to refresh"
+            android:text="Clear"
             android:textColor="#B5C4DF"
             android:textSize="12sp" />
 
@@ -88,12 +78,11 @@
             android:id="@+id/widget_city"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:ellipsize="end"
+            android:layout_marginStart="6dp"
             android:maxLines="1"
             android:text="Dhaka ↻"
             android:textColor="#00F5FF"
-            android:textSize="11sp"
+            android:textSize="12sp"
             android:textStyle="bold" />
     </LinearLayout>
 </LinearLayout>
